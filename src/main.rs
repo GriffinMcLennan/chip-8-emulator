@@ -118,6 +118,9 @@ fn main() {
     // Frame buffer for minifb (ARGB format)
     let mut buffer: Vec<u32> = vec![0; DISPLAY_WIDTH * DISPLAY_HEIGHT];
 
+    // Previous frame for blending (reduces flicker)
+    let mut prev_frame: Vec<bool> = vec![false; DISPLAY_WIDTH * DISPLAY_HEIGHT];
+
     let frame_duration = Duration::from_secs_f64(1.0 / 60.0);
     let mut last_frame = Instant::now();
 
@@ -143,11 +146,18 @@ fn main() {
                 break;
             }
 
-            // Update display buffer
+            // Update display buffer with frame blending to reduce flicker
             for y in 0..DISPLAY_HEIGHT {
                 for x in 0..DISPLAY_WIDTH {
-                    let pixel = emulator.display.get_pixel(x, y);
-                    buffer[y * DISPLAY_WIDTH + x] = if pixel { 0x00FF00 } else { 0x000000 };
+                    let idx = y * DISPLAY_WIDTH + x;
+                    let current = emulator.display.get_pixel(x, y);
+                    let prev = prev_frame[idx];
+
+                    // Blend: pixel is on if it's on now OR was on last frame
+                    let blended = current || prev;
+                    buffer[idx] = if blended { 0x00FF00 } else { 0x000000 };
+
+                    prev_frame[idx] = current;
                 }
             }
 
