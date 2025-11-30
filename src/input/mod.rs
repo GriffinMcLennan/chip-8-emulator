@@ -3,3 +3,5 @@
 //! Provides a 16-key hexadecimal keypad (0-F).
 
 pub mod keypad;
+
+pub use keypad::Keypad;
