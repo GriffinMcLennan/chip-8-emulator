@@ -8,3 +8,5 @@
 pub mod registers;
 pub mod opcodes;
 pub mod execution;
+
+pub use registers::Registers;
