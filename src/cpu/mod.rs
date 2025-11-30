@@ -10,3 +10,4 @@ pub mod opcodes;
 pub mod execution;
 
 pub use registers::Registers;
+pub use opcodes::{Opcode, DecodeError, decode};
