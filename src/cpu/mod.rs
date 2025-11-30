@@ -11,3 +11,4 @@ pub mod execution;
 
 pub use registers::Registers;
 pub use opcodes::{Opcode, DecodeError, decode};
+pub use execution::{Cpu, CpuState, CpuError};
