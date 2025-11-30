@@ -6,3 +6,5 @@
 
 pub mod ram;
 pub mod stack;
+
+pub use ram::{Memory, MemoryError, FONT_START, MEMORY_SIZE, PROGRAM_START};
